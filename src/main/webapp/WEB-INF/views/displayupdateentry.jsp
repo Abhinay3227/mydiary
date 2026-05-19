@@ -1,56 +1,46 @@
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
+<%@ include file="includes/header.jsp" %>
 
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="ISO-8859-1">
-<title>MyDiary App Homepage</title>
-<link rel="stylesheet" href="<c:url value="/resources/styles/style.css"/>">
-</head>
-<body>
-
-<div class="header">
-
-<div class="first">
-<img src="<c:url value="/resources/images/diary.jpg"/>" width="60" height="60">
-</div>
-<div class="second">MyDiary App</div>
-
-</div>
-
-<br/><br/>
-
-<hr/>
-<br/><br/>
-<h1>welcome  <span style="color:SteelBlue">${user.username}</span></h1> 
-<a href="./signout" style="color:red;float:right">Signout</a>
-
-<div class="bodypart">
-
-<div class="bodypart1">
-<img src="<c:url value="/resources/images/diary.jpg"/>">
-</div>UPDATE ENTRY</h1><br/><br/><br/>
-<form action="./processentryupdate" method="POST">
-<label>Date</label> <input type="text" name="entrydate" class="formcontrol" value="<fmt:formatDate value="${entry.entrydate}" pattern="yyyy-MM-dd"/>"  readonly><br/><br/>
-<label>Description</label> 
-<textarea rows="10" cols="30" name="description">
- ${entry.description}
-</textarea>
-<input type="hidden" name="userid" value="${user.id}">
-<input type="hidden" name="id" value="${entry.id}">
-
-<br/><br/><br/>
-<button type="submit">UPDATE ENTRY </button>
-
-</form>
-
+<div class="container mt-4">
+  <div class="card p-4">
+	<div class="d-flex justify-content-between align-items-center mb-3">
+	  <h2>Update Entry</h2>
+	  <a href="<c:url value='/userhome'/>" class="btn btn-secondary">Cancel</a>
+	</div>
+	<form action="<c:url value='/processentryupdate'/>" method="post" class="needs-validation" novalidate>
+	  <div class="mb-3">
+		<label class="form-label">Date</label>
+		<input type="date" name="entrydate" class="form-control" value="<fmt:formatDate value='${entry.entrydate}' pattern='yyyy-MM-dd'/>" required>
+		<div class="invalid-feedback">Please select a date.</div>
+	  </div>
+	  <div class="mb-3">
+		<label class="form-label">Description</label>
+		<textarea name="description" rows="6" class="form-control" required>${entry.description}</textarea>
+		<div class="invalid-feedback">Please enter a description.</div>
+	  </div>
+	  <input type="hidden" name="userid" value="${user.id}">
+	  <input type="hidden" name="id" value="${entry.id}">
+	  <div class="d-grid">
+		<button class="btn btn-primary">Update Entry</button>
+	  </div>
+	</form>
+  </div>
 </div>
 
+<script>
+// client-side validation reuse
+(function () {
+  'use strict'
+  const forms = document.querySelectorAll('.needs-validation')
+  Array.from(forms).forEach(function (form) {
+	form.addEventListener('submit', function (event) {
+	  if (!form.checkValidity()) {
+		event.preventDefault()
+		event.stopPropagation()
+	  }
+	  form.classList.add('was-validated')
+	}, false)
+  })
+})()
+</script>
 
-
-
-</div>
-
-</body>
-</html>
+<%@ include file="includes/footer.jsp" %>

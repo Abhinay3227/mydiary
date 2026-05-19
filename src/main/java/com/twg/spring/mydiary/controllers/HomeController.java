@@ -51,14 +51,12 @@ public class HomeController {
 	}
 	
 
-	@RequestMapping("home")
+	// Accept requests to both "/" (root) and "/home" so visiting the app root
+	// doesn't produce "No mapping for GET /mydiary/" warnings.
+	@RequestMapping(value={"/", "home"})
 	public ModelAndView homepage()
 	{
-		
 		ModelAndView model = new ModelAndView("loginpage");
-		
-		
-		
 		return model;
 	}
 	

@@ -1,53 +1,22 @@
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ include file="includes/header.jsp" %>
 
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="ISO-8859-1">
-<title>MyDiary App Homepage</title>
-<link rel="stylesheet" href="<c:url value="/resources/styles/style.css"/>">
-</head>
-<body>
-
-<div class="header">
-
-<div class="first">
-<img src="<c:url value="/resources/images/diary.jpg"/>" width="60" height="60">
-</div>
-<div class="second">MyDiary App</div>
-
-</div>
-
-<br/><br/>
-
-<hr/>
-<br/><br/>
-<h1>welcome  <span style="color:SteelBlue">${user.username}</span></h1> 
-<a href="./signout" style="color:red;float:right">Signout</a>
-
-<div class="bodypart">
-
-<div class="bodypart1">
-<img src="<c:url value="/resources/images/diary.jpg"/>">
+<div class="container mt-4">
+  <div class="card p-4">
+	<div class="d-flex justify-content-between align-items-center mb-3">
+	  <h2>View Entry</h2>
+	  <a href="<c:url value='/userhome'/>" class="btn btn-secondary">Back to Home</a>
+	</div>
+	<table class="table">
+	  <tr>
+		<td class="fw-bold" style="width:25%">Date:</td>
+		<td><fmt:formatDate value="${entry.entrydate}" pattern="dd/MM/yyyy"/></td>
+	  </tr>
+	  <tr>
+		<td class="fw-bold">Description:</td>
+		<td><pre style="white-space:pre-wrap">${entry.description}</pre></td>
+	  </tr>
+	</table>
+  </div>
 </div>
 
-<div class="bodypart2">
-<h1>VIEW ENTRY</h1><br/><br/><br/>
-<TABLE>
-<tr><td>Date:</td><td>${entry.entrydate}</td></tr>
-<tr><td>Description</td><td> ${entry.description}</td></tr>
-</TABLE>
-
-
-<br/><br/><br/>
-<a href="./userhome"><button type="button">BACK TO HOME </button></a>
-
-</div>
-
-
-
-
-</div>
-
-</body>
-</html>
+<%@ include file="includes/footer.jsp" %>

@@ -1,19 +1,11 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="ISO-8859-1">
-<title>Registration Successful</title>
-</head>
-<body>
+<%@ include file="includes/header.jsp" %>
 
-   <h1>You are successfully registered with MyDiary App</h1>
-   
-   <br/><br/>
-   
-   <h1>please <a href="./home">login</a> and start using our App</h1>
+<div class="container mt-4">
+  <div class="card p-4 text-center">
+    <h2>Registration Successful</h2>
+    <p class="mt-3">You have been registered successfully. Please <a href="<c:url value='/home'/>">login</a> to continue.</p>
+    <a href="<c:url value='/home'/>" class="btn btn-primary mt-3">Go to Login</a>
+  </div>
+</div>
 
-
-</body>
-</html>
+<%@ include file="includes/footer.jsp" %>

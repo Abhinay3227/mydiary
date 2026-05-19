@@ -39,9 +39,9 @@
   <bean name="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
   
   <property name="driverClassName" value="com.mysql.cj.jdbc.Driver"/>
-   <property name="url" value="jdbc:mysql://localhost:3306/diary"/>
+   <property name="url" value="jdbc:mysql://localhost:3306/mydiary"/>
     <property name="username" value="root"/>
-     <property name="password" value="twg123"/>
+     <property name="password" value="Abhinay@2002"/>
   
   
   </bean>
@@ -59,12 +59,11 @@
  </props>
  </property>
  
- <property name="annotatedClasses">
- <list>
-     <value>com.twg.spring.mydiary.entities.User</value>
-     <value>com.twg.spring.mydiary.entities.Entry</value>
-     
- </list> 
+ <!-- Prefer package scanning; ensures all @Entity classes in the package are discovered. -->
+ <property name="packagesToScan">
+   <list>
+     <value>com.twg.spring.mydiary.entities</value>
+   </list>
  </property>
  
  </bean>

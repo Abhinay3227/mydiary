@@ -5,6 +5,8 @@
   <servlet>
      <servlet-name>dispatcher</servlet-name>
      <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+     <!-- initialize on startup so servlet and Spring context are created at deploy time -->
+     <load-on-startup>1</load-on-startup>
   </servlet>
   
   <servlet-mapping>

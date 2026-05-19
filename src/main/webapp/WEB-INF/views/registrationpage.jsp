@@ -1,51 +1,46 @@
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ include file="includes/header.jsp" %>
 
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="ISO-8859-1">
-<title>MyDiary App Homepage</title>
-<link rel="stylesheet" href="<c:url value="/resources/styles/style.css"/>">
-</head>
-<body>
-
-<div class="header">
-
-<div class="first">
-<img src="<c:url value="/resources/images/diary.jpg"/>" width="60" height="60">
-</div>
-<div class="second">MyDiary App</div>
-
-</div>
-
-<br/><br/>
-
-<hr/>
-
-
-<div class="bodypart">
-
-<div class="bodypart1">
-<img src="<c:url value="/resources/images/diary.jpg"/>">
+<div class="container mt-4">
+  <div class="row justify-content-center">
+	<div class="col-md-6">
+	  <div class="card p-4">
+		<h2 class="mb-3 text-center">Register</h2>
+		<form action="<c:url value='/saveuser'/>" method="post" class="needs-validation" novalidate>
+		  <div class="mb-3">
+			<label class="form-label">Username</label>
+			<input type="text" name="username" class="form-control" required>
+			<div class="invalid-feedback">Please choose a username.</div>
+		  </div>
+		  <div class="mb-3">
+			<label class="form-label">Password</label>
+			<input type="password" name="password" class="form-control" required>
+			<div class="invalid-feedback">Please provide a password.</div>
+		  </div>
+		  <div class="d-grid">
+			<button class="btn btn-success" type="submit">Register</button>
+		  </div>
+		</form>
+		<div class="mt-3 text-center">Existing user? <a href="<c:url value='/home'/>">Login</a></div>
+	  </div>
+	</div>
+  </div>
 </div>
 
-<div class="bodypart2">
-<h1>REGISTRATION FORM</h1><br/><br/><br/>
-<form action="./saveuser" method="POST">
-<label>username</label> <input type="text" name="username" class="formcontrol"><br/><br/>
-<label>password</label> <input type="password" name="password" class="formcontrol"><br/><br/><br/>
-<button type="submit">REGISTER</button>
+<script>
+// reuse client-side validation
+(function () {
+  'use strict'
+  const forms = document.querySelectorAll('.needs-validation')
+  Array.from(forms).forEach(function (form) {
+	form.addEventListener('submit', function (event) {
+	  if (!form.checkValidity()) {
+		event.preventDefault()
+		event.stopPropagation()
+	  }
+	  form.classList.add('was-validated')
+	}, false)
+  })
+})()
+</script>
 
-</form>
-<br/><br/>
-
-Existing User? <a href="./home">Login</a> here
-</div>
-
-
-
-
-</div>
-
-</body>
-</html>
+<%@ include file="includes/footer.jsp" %>
